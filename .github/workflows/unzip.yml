@@ -18,10 +18,17 @@ jobs:
           unzip -o "*.zip"     # Extracts the contents
           rm *.zip             # Deletes the original zip file
 
+      
       - name: Commit and push extracted files
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add .
+
+          git add -A
+
+          # Exclude the workflow file requiring special permission
+          git restore --staged .github/workflows/ci.yml 2>/dev/null || true
+
           git commit -m "Automated unzip from GitHub Actions" || exit 0
           git push
+
