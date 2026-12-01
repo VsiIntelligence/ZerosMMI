@@ -1,0 +1,5 @@
+# Zeros worker: exact pins for the versions this was built and tested with (see tests/test_manifest.py).
+# Standard library only otherwise. Models are NOT Python dependencies: they run through configured commands (see docs/WORKER.md).
+numpy==2.5.4
+scipy==1.18.1
+opencv-python-headless==5.0.0.93

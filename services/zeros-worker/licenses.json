@@ -1,0 +1,64 @@
+{
+  "generated_by": "tests/test_manifest.py reads these against requirements.txt",
+  "policy": "permissive licences preferred; GPL components flagged; models are separate and listed in models/registry.json",
+  "dependencies": [
+    {
+      "name": "numpy",
+      "version": "2.5.4",
+      "role": "runtime (worker numerics, geometry and image I/O)",
+      "license": "BSD-3-Clause (text read from the package's licence file)",
+      "classifiers": [],
+      "commercial_use": "yes (permissive licence)",
+      "source": "pip numpy==2.5.4"
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "role": "runtime (worker numerics, geometry and image I/O)",
+      "license": "BSD-3-Clause (text read from the package's licence file)",
+      "classifiers": [
+        "BSD License"
+      ],
+      "commercial_use": "yes (permissive licence)",
+      "source": "pip scipy==1.18.1"
+    },
+    {
+      "name": "opencv-python-headless",
+      "version": "5.0.0.93",
+      "role": "runtime (worker numerics, geometry and image I/O)",
+      "license": "Apache-2.0 for OpenCV itself; the wheel bundles third-party libraries under their own licences (for example FFmpeg, LGPL-2.1), listed in the wheel's licence files",
+      "classifiers": [
+        "Apache Software License"
+      ],
+      "commercial_use": "yes for OpenCV (Apache-2.0); check the bundled third-party licences before redistributing the wheel",
+      "source": "pip opencv-python-headless==5.0.0.93"
+    },
+    {
+      "name": "ffmpeg",
+      "version": "6.1.1 (Ubuntu build used for testing)",
+      "role": "runtime (video encode, audio decode, loudness measurement)",
+      "license": "GPL-2.0-or-later (this build is --enable-gpl: it includes libx264)",
+      "classifiers": [],
+      "commercial_use": "the GPL applies to distributing this binary; an LGPL-only build (without libx264) avoids it. Decide before shipping a binary.",
+      "source": "system package (not vendored)"
+    },
+    {
+      "name": "DejaVu fonts",
+      "version": "system package",
+      "role": "subtitle font (burn-in)",
+      "license": "free licence (Bitstream Vera derivative, see the font package)",
+      "classifiers": [],
+      "commercial_use": "yes (verify the package's copyright file)",
+      "source": "system package (not vendored)"
+    },
+    {
+      "name": "Python standard library",
+      "version": "3.12",
+      "role": "runtime",
+      "license": "Python-2.0 (PSF)",
+      "classifiers": [],
+      "commercial_use": "yes",
+      "source": "interpreter"
+    }
+  ]
+}

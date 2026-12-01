@@ -1,0 +1,413 @@
+{
+  "rows": [
+    {
+      "metric": "song: integrated loudness within 0.3 LU of -14 LUFS (ffmpeg ebur128)",
+      "target": "-14 +/- 0.3",
+      "measured": "6/6",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "song: true peak at or below -1 dBTP (ffmpeg ebur128)",
+      "target": "<= -1 dBTP",
+      "measured": "6/6",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "song: zero clipped runs",
+      "target": "0",
+      "measured": "6/6 clean",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "song: tempo within 2% of the plan",
+      "target": "2%",
+      "measured": "6/6",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "song: key adherence of at least 0.7",
+      "target": ">= 0.7",
+      "measured": "6/6",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "song: no clicks or drop-outs",
+      "target": "0",
+      "measured": "6/6 clean",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "song: lyric match with ASR",
+      "target": ">= 90%",
+      "measured": "not measured",
+      "status": "not measured",
+      "note": "needs an ASR command (ZEROS_WORKER_ASR_CMD); none configured here"
+    },
+    {
+      "metric": "song: text-audio alignment (CLAP-class)",
+      "target": "reported",
+      "measured": "not measured",
+      "status": "not measured",
+      "note": "needs a CLAP-class model; none installed"
+    },
+    {
+      "metric": "3D: watertight and manifold on delivered meshes",
+      "target": ">= 95%",
+      "measured": "12/12",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "3D: complete PBR set (albedo, normal, roughness, metallic, AO)",
+      "target": "100%",
+      "measured": "12/12",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "3D: repair corpus (defect cases made watertight, one component)",
+      "target": "reported",
+      "measured": "400/400 (100.0%)",
+      "status": "pass",
+      "note": "synthetic defects: holes, flips, soups, islands, fins, duplicates"
+    },
+    {
+      "metric": "3D: silhouette IoU against reference pictures",
+      "target": ">= 0.80",
+      "measured": "not measured",
+      "status": "not measured",
+      "note": "needs real concept pictures; the self-consistency check is in the test suite"
+    },
+    {
+      "metric": "3D: print outputs are final only when one piece with enough wall; drafts name their failures",
+      "target": "all consistent",
+      "measured": "2/2 consistent",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "3D: measured gap to commercial models",
+      "target": "published",
+      "measured": "not measured",
+      "status": "not measured",
+      "note": "no access to proprietary systems; no parity is claimed"
+    },
+    {
+      "metric": "video: audio-video offset under 80 ms (ffprobe)",
+      "target": "< 80 ms",
+      "measured": "3/3",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "video: duration matches the timeline within 0.1 s",
+      "target": "0.1 s",
+      "measured": "3/3",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "video: loudness within 1 LU of -14 LUFS, true peak at or below -1 dBTP",
+      "target": "reported",
+      "measured": "3/3 loud, 3/3 peak-safe",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "video: shot-retry rate reported",
+      "target": "reported",
+      "measured": "0.000 retries per shot",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "video: identity drift across shots",
+      "target": "reported",
+      "measured": "not measured",
+      "status": "not measured",
+      "note": "needs a face-embedding model"
+    },
+    {
+      "metric": "video: prompt adherence on sampled frames",
+      "target": "reported",
+      "measured": "not measured",
+      "status": "not measured",
+      "note": "needs a vision-language model"
+    },
+    {
+      "metric": "video: lip-sync",
+      "target": "reported",
+      "measured": "not measured",
+      "status": "not measured",
+      "note": "no dialogue or speech model"
+    },
+    {
+      "metric": "image: exemplar inpaint of a textured hole, against ground truth (PSNR)",
+      "target": ">= 30 dB",
+      "measured": "60.5 dB",
+      "status": "not measured",
+      "note": "classical method on a periodic texture: not a benchmark for photographs"
+    },
+    {
+      "metric": "song: stem separation reconstructs the mix exactly (harmonic + percussive, centre + side)",
+      "target": "< 1e-6",
+      "measured": "4.4e-16",
+      "status": "pass",
+      "note": "classical separation: the separation quality itself is not a trained model's"
+    },
+    {
+      "metric": "web: art-direction suite (13 directions, palettes, guard, pipeline)",
+      "target": "all pass",
+      "measured": "69 passed, 0 failed",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "metric": "web: rendered-page check in Chromium (26 sites, four viewports, AA on pixels)",
+      "target": "all pass",
+      "measured": "not measured",
+      "status": "not measured",
+      "note": "run `npm run test:browser:art` (about four minutes)"
+    },
+    {
+      "metric": "web: Lighthouse performance >= 90 and accessibility >= 95",
+      "target": ">= 90 / >= 95",
+      "measured": "not measured",
+      "status": "not measured",
+      "note": "Lighthouse is not installed in this environment"
+    }
+  ],
+  "detail": {
+    "songs": [
+      {
+        "prompt": "a calm piano ballad",
+        "tempo": 70,
+        "bpm": 70.0,
+        "key": "C major",
+        "key_adherence": 0.905,
+        "lufs": -14.1,
+        "true_peak_dbtp": -1.9,
+        "clipped_runs": 0,
+        "glitches": 0,
+        "status": "final"
+      },
+      {
+        "prompt": "driving synth night drive",
+        "tempo": 100,
+        "bpm": 100.25,
+        "key": "A minor",
+        "key_adherence": 1.0,
+        "lufs": -14.1,
+        "true_peak_dbtp": -1.9,
+        "clipped_runs": 0,
+        "glitches": 0,
+        "status": "final"
+      },
+      {
+        "prompt": "bright indie summer",
+        "tempo": 116,
+        "bpm": 116.0,
+        "key": "G major",
+        "key_adherence": 1.0,
+        "lufs": -14.0,
+        "true_peak_dbtp": -2.0,
+        "clipped_runs": 0,
+        "glitches": 0,
+        "status": "final"
+      },
+      {
+        "prompt": "dark trap bounce",
+        "tempo": 140,
+        "bpm": 140.5,
+        "key": "D minor",
+        "key_adherence": 1.0,
+        "lufs": -14.1,
+        "true_peak_dbtp": -1.9,
+        "clipped_runs": 0,
+        "glitches": 0,
+        "status": "final"
+      },
+      {
+        "prompt": "warm lo-fi study",
+        "tempo": 78,
+        "bpm": 78.0,
+        "key": "F# minor",
+        "key_adherence": 1.0,
+        "lufs": -14.2,
+        "true_peak_dbtp": -2.0,
+        "clipped_runs": 0,
+        "glitches": 0,
+        "status": "final"
+      },
+      {
+        "prompt": "uplifting gospel",
+        "tempo": 84,
+        "bpm": 84.0,
+        "key": "A# major",
+        "key_adherence": 1.0,
+        "lufs": -14.1,
+        "true_peak_dbtp": -2.0,
+        "clipped_runs": 0,
+        "glitches": 0,
+        "status": "final"
+      }
+    ],
+    "models3d": [
+      {
+        "prompt": "a blue ceramic vase",
+        "use_case": "product",
+        "status": "final",
+        "triangles": 1728,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      },
+      {
+        "prompt": "a glass bottle",
+        "use_case": "product",
+        "status": "final",
+        "triangles": 384,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      },
+      {
+        "prompt": "a coffee mug",
+        "use_case": "product",
+        "status": "final",
+        "triangles": 960,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      },
+      {
+        "prompt": "a table lamp",
+        "use_case": "product",
+        "status": "final",
+        "triangles": 480,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      },
+      {
+        "prompt": "a stone column",
+        "use_case": "art",
+        "status": "final",
+        "triangles": 216,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      },
+      {
+        "prompt": "a golden ring",
+        "use_case": "product",
+        "status": "final",
+        "triangles": 1536,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      },
+      {
+        "prompt": "a sculpted creature",
+        "use_case": "art",
+        "status": "final",
+        "triangles": 1520,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      },
+      {
+        "prompt": "a small vase",
+        "use_case": "print",
+        "status": "final",
+        "triangles": 1728,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      },
+      {
+        "prompt": "a bottle for a shelf",
+        "use_case": "game",
+        "status": "final",
+        "triangles": 384,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      },
+      {
+        "prompt": "a ring for an AR preview",
+        "use_case": "arvr",
+        "status": "final",
+        "triangles": 1536,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      },
+      {
+        "prompt": "a vase in matte grey",
+        "use_case": "product",
+        "status": "final",
+        "triangles": 1728,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      },
+      {
+        "prompt": "a cup",
+        "use_case": "print",
+        "status": "final",
+        "triangles": 39738,
+        "watertight": true,
+        "pbr_complete": true,
+        "failed": []
+      }
+    ],
+    "films": [
+      {
+        "aspect": "16:9",
+        "size": "640x360",
+        "duration_s": 6.0,
+        "av_offset_ms": 0.0,
+        "lufs": -14.2,
+        "true_peak_dbtp": -2.2,
+        "retry_rate": 0.0,
+        "status": "final"
+      },
+      {
+        "aspect": "9:16",
+        "size": "360x640",
+        "duration_s": 6.0,
+        "av_offset_ms": 0.0,
+        "lufs": -14.2,
+        "true_peak_dbtp": -3.6,
+        "retry_rate": 0.0,
+        "status": "final"
+      },
+      {
+        "aspect": "1:1",
+        "size": "360x360",
+        "duration_s": 6.0,
+        "av_offset_ms": 0.0,
+        "lufs": -14.3,
+        "true_peak_dbtp": -2.0,
+        "retry_rate": 0.0,
+        "status": "final"
+      }
+    ],
+    "timing_s": 269.0
+  },
+  "environment": {
+    "python": "3.12.3",
+    "machine": "x86_64",
+    "system": "Linux",
+    "cpus": 1,
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FF"
+  },
+  "generated": "2026-11-28T15:20:06Z"
+}

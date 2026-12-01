@@ -1,0 +1,47 @@
+[
+  {
+    "q": "What is the latest stable version of Node.js and when was it released?",
+    "sources": 10,
+    "fetched": 4,
+    "domains": 6,
+    "dated": 0.4,
+    "guard": true,
+    "seconds": 14.389
+  },
+  {
+    "q": "Who won the most recent Formula 1 drivers' championship?",
+    "sources": 10,
+    "fetched": 3,
+    "domains": 5,
+    "dated": 0.5,
+    "guard": true,
+    "seconds": 15.184
+  },
+  {
+    "q": "What did the Reserve Bank of India decide at its latest monetary policy meeting?",
+    "sources": 10,
+    "fetched": 3,
+    "domains": 5,
+    "dated": 0.3,
+    "guard": true,
+    "seconds": 10.916
+  },
+  {
+    "q": "What is the population of Delhi according to the most recent estimate?",
+    "sources": 10,
+    "fetched": 4,
+    "domains": 9,
+    "dated": 0.5,
+    "guard": true,
+    "seconds": 14.578
+  },
+  {
+    "q": "What are the main features of the latest Python release?",
+    "sources": 10,
+    "fetched": 4,
+    "domains": 6,
+    "dated": 0.4,
+    "guard": true,
+    "seconds": 10.583
+  }
+]

@@ -1,0 +1,31 @@
+# Adds the worker to the main stack:  docker compose -f docker-compose.yml -f docker-compose.worker.yml up --build
+# NOT RUN in the environment this was written in (no Docker there). Set ZEROS_WORKER_TOKEN before starting.
+services:
+  worker:
+    build: ./services/zeros-worker
+    environment:
+      ZEROS_WORKER_TOKEN: ${ZEROS_WORKER_TOKEN:?set ZEROS_WORKER_TOKEN}
+      ZEROS_COMMERCIAL_SAFE: ${ZEROS_COMMERCIAL_SAFE:-}
+      ZEROS_COMMERCIAL_ALLOW: ${ZEROS_COMMERCIAL_ALLOW:-}
+      ZEROS_WORKER_RATE_PER_MIN: ${ZEROS_WORKER_RATE_PER_MIN:-120}
+      ZEROS_WORKER_3D_CMD: ${ZEROS_WORKER_3D_CMD:-}
+      ZEROS_WORKER_3D_MODEL: ${ZEROS_WORKER_3D_MODEL:-}
+      ZEROS_WORKER_MUSIC_CMD: ${ZEROS_WORKER_MUSIC_CMD:-}
+      ZEROS_WORKER_MUSIC_MODEL: ${ZEROS_WORKER_MUSIC_MODEL:-}
+      ZEROS_WORKER_IMAGE_CMD: ${ZEROS_WORKER_IMAGE_CMD:-}
+      ZEROS_WORKER_IMAGE_MODEL: ${ZEROS_WORKER_IMAGE_MODEL:-}
+      ZEROS_WORKER_ASR_CMD: ${ZEROS_WORKER_ASR_CMD:-}
+    ports:
+      - "127.0.0.1:8790:8790"
+    volumes:
+      - worker-data:/data
+    # GPU (optional, needs the NVIDIA container toolkit): uncomment to expose one GPU to model commands.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+volumes:
+  worker-data:

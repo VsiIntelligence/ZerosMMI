@@ -1,0 +1,19 @@
+# Keeps the build context small and, above all, keeps secrets and a developer's own node_modules out of the image build
+# (without this, `COPY . .` copied .env into the build stage and overwrote the clean `npm ci` result with the host's node_modules).
+.git
+.github
+node_modules
+.output
+dist
+dist-ssr
+.vinxi
+.nitro
+.tanstack
+.wrangler
+.env
+.env.*
+!.env.example
+*.log
+**/__pycache__
+**/*.pyc
+**/worker-data

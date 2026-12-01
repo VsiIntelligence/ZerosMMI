@@ -1,0 +1,100 @@
+{
+  "rows": [
+    {
+      "p": "Build a website for my Lisbon bakery called Pão & Co",
+      "wcag": true,
+      "minRatio": 3.6,
+      "cliche": null,
+      "fonts": {
+        "display": "Varela Round",
+        "body": "Epilogue"
+      },
+      "openFonts": true,
+      "swap": true,
+      "hue": 22,
+      "changes": []
+    },
+    {
+      "p": "A SaaS landing page for an AI note-taking app named Quill",
+      "wcag": true,
+      "minRatio": 6.2,
+      "cliche": null,
+      "fonts": {
+        "display": "Unbounded",
+        "body": "Sora"
+      },
+      "openFonts": true,
+      "swap": true,
+      "hue": 227,
+      "changes": []
+    },
+    {
+      "p": "Site for a law firm called \"Northwind Legal\"",
+      "wcag": true,
+      "minRatio": 3.4,
+      "cliche": null,
+      "fonts": {
+        "display": "Cormorant Garamond",
+        "body": "Space Grotesk"
+      },
+      "openFonts": true,
+      "swap": true,
+      "hue": 270,
+      "changes": [
+        "Primary hue moved 47° away from a recent site."
+      ]
+    },
+    {
+      "p": "Portfolio for a freelance wedding photographer",
+      "wcag": true,
+      "minRatio": 6.4,
+      "cliche": null,
+      "fonts": {
+        "display": "Fraunces",
+        "body": "Archivo"
+      },
+      "openFonts": true,
+      "swap": true,
+      "hue": 86,
+      "changes": [
+        "Primary hue moved 47° away from a recent site."
+      ]
+    },
+    {
+      "p": "A website for a boxing gym called Ironworks",
+      "wcag": true,
+      "minRatio": 7.7,
+      "cliche": null,
+      "fonts": {
+        "display": "Plus Jakarta Sans",
+        "body": "Red Hat Display"
+      },
+      "openFonts": true,
+      "swap": true,
+      "hue": 140,
+      "changes": [
+        "Primary hue moved 47° away from a recent site.",
+        "Fonts changed to Plus Jakarta Sans / Red Hat Display (used recently: Archivo)."
+      ]
+    },
+    {
+      "p": "Website for a yoga and wellness studio in Bali",
+      "wcag": true,
+      "minRatio": 3.4,
+      "cliche": null,
+      "fonts": {
+        "display": "Nunito",
+        "body": "Schibsted Grotesk"
+      },
+      "openFonts": true,
+      "swap": true,
+      "hue": 201,
+      "changes": [
+        "Primary hue moved 47° away from a recent site.",
+        "Fonts changed to Nunito / Schibsted Grotesk (used recently: Plus Jakarta Sans)."
+      ]
+    }
+  ],
+  "uniqueFonts": true,
+  "hueApart": true
+}

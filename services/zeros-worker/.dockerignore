@@ -1,0 +1,4 @@
+worker-data
+__pycache__
+*.pyc
+tests

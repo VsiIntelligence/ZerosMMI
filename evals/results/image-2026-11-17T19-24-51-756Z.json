@@ -1,0 +1,24 @@
+[
+  {
+    "p": "A cozy bookshop storefront at dusk with a hand-painted sign that says \"OPEN LATE\", warm window light, 35mm photo",
+    "file": "evals/results/image-2026-11-17T19-24-51-756Z-0.jpg",
+    "status": "pass",
+    "rounds": 3,
+    "scores": {
+      "subject": 9,
+      "composition": 8,
+      "artifacts": 9,
+      "text": 9,
+      "style": 9,
+      "unwanted": 10
+    },
+    "ocr": "OPEN LATE\nLOWS",
+    "notes": [
+      "Round 1: The main store sign reads 'BO8K' instead of 'BOOK'; The requested text 'OPEN LATE' is present as a secondary sign in the window, but the primary storefront sign has a spelling error..",
+      "Round 2: The requested text 'OPEN LATE' is not clearly and cleanly printed as a single main sign; instead, text is jumbled with separate 'BOOK' and 'OPEN' signs, and sma.",
+      "Round 3: passed every check."
+    ],
+    "provenance": true,
+    "seconds": 31.971
+  }
+]

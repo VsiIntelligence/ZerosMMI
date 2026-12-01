@@ -1,0 +1,8 @@
+# Uses the same variables as Vercel: put them in .env (never commit it).
+services:
+  zeros:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env
+    restart: unless-stopped

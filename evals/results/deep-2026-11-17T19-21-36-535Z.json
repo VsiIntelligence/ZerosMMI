@@ -1,0 +1,38 @@
+[
+  {
+    "q": "What is the current status of the EU AI Act implementation timeline?",
+    "coverage": 1,
+    "verified": 9,
+    "disputed": 1,
+    "unverified": 2,
+    "citationPrecision": 0.79,
+    "linksFromFetched": true,
+    "pages": 9,
+    "pagesPerMin": 86,
+    "seconds": 79.348
+  },
+  {
+    "q": "How much did global solar PV capacity grow in the most recent year with data, and which countries led?",
+    "coverage": 0,
+    "verified": 0,
+    "disputed": 0,
+    "unverified": 17,
+    "citationPrecision": 0.96,
+    "linksFromFetched": true,
+    "pages": 12,
+    "pagesPerMin": 26,
+    "seconds": 59.458
+  },
+  {
+    "q": "What does the evidence say about intermittent fasting for weight loss compared with calorie restriction?",
+    "coverage": 0,
+    "verified": 0,
+    "disputed": 0,
+    "unverified": 0,
+    "citationPrecision": 0,
+    "linksFromFetched": true,
+    "pages": 5,
+    "pagesPerMin": 11.8,
+    "seconds": 49.716
+  }
+]
