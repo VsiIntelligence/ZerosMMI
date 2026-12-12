@@ -673,12 +673,12 @@ export function ChatPage() {
       <div className="zeros-chat-layout relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col px-3 pb-36 pt-4">
         <div className="mb-3 flex items-center justify-between rounded-full border border-white/10 bg-black/55 px-3 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl zeros-topbar">
           <div className="flex items-center gap-2.5">
-            <button type="button" onClick={() => setSidebar(true)} className="grid h-9 w-9 place-items-center rounded-full text-white/90" aria-label="Open sidebar">
+            <button type="button" onClick={() => setSidebar(true)} className="zeros-menu-button grid h-9 w-9 place-items-center rounded-full text-white/90" aria-label="Open sidebar">
               <Menu className="h-5 w-5" />
             </button>
-            <p className="text-[17px] font-semibold tracking-tight text-white">Zeros</p>
+            <div className="zeros-wordmark flex items-center gap-2.5"><ZerosOrb size={23} /><p className="text-[17px] font-semibold tracking-tight text-white">Zeros</p></div>
           </div>
-          <span className="flex items-center gap-1.5 rounded-full border border-white/12 bg-black/40 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-white/85">
+          <span className="zeros-account-badge flex items-center gap-1.5 rounded-full border border-white/12 bg-black/40 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-white/85">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
             {isGuest || !session ? "Guest" : "Account"}
           </span>
@@ -688,16 +688,16 @@ export function ChatPage() {
           <div className="zeros-sidebar-backdrop fixed inset-0 z-40 flex">
             <div className="zeros-sidebar-scrim absolute inset-0 bg-black/60" onClick={() => setSidebar(false)} />
             <div className="zeros-sidebar-panel relative z-10 flex h-full w-72 flex-col border-r border-white/10 bg-[#0a0a12] p-3">
-              <div className="mb-3 flex items-center justify-between">
+              <div className="zeros-sidebar-header mb-3 flex items-center justify-between">
                 <span className="text-sm font-semibold">Chats</span>
                 <button type="button" onClick={() => setSidebar(false)}><X className="h-4 w-4" /></button>
               </div>
-              <button type="button" className="mb-2 flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-sm" onClick={() => { setMessages([]); setConversationId(null); setSidebar(false); }}>
+              <button type="button" className="zeros-new-chat-button mb-2 flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-sm" onClick={() => { setMessages([]); setConversationId(null); setSidebar(false); }}>
                 <Plus className="h-4 w-4" /> New chat
               </button>
               <div className="flex-1 overflow-y-auto">
                 {conversations.map((c) => (
-                  <div key={c.id} className={`mb-1 flex items-center gap-1 rounded-lg px-1 py-1 ${conversationId === c.id ? "bg-white/10" : "hover:bg-white/5"}`}>
+                  <div key={c.id} className={`zeros-history-item mb-1 flex items-center gap-1 rounded-lg px-1 py-1 ${conversationId === c.id ? "is-active bg-white/10" : "hover:bg-white/5"}`}>
                     <button type="button" className="min-w-0 flex-1 truncate px-2 py-1.5 text-left text-sm text-white/85" onClick={() => void openConversation(c.id)}>
                       {c.title}
                     </button>
@@ -757,11 +757,11 @@ export function ChatPage() {
           <div className="zeros-welcome flex flex-1 flex-col items-center justify-center gap-6 px-1 pb-8 text-center">
             <ZerosOrb />
             <div>
-              <h1 className="bg-gradient-to-r from-cyan-300 via-sky-300 to-fuchsia-400 bg-clip-text text-[2rem] font-bold tracking-tight text-transparent sm:text-4xl">
+              <h1 className="zeros-welcome-title text-[2rem] font-bold tracking-tight sm:text-4xl">
                 Meet Zeros
               </h1>
-              <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed text-white/50">
-                Live web search, image generation, real 3D models, original songs and a code canvas — with memory that follows your account.
+              <p className="zeros-welcome-copy mx-auto mt-3 max-w-md text-[13px] leading-relaxed text-white/50">
+                One intelligent workspace for research, creation, code and everything in between.
               </p>
             </div>
             <div className="flex w-full max-w-[22rem] flex-col gap-3 sm:max-w-md">
@@ -786,7 +786,7 @@ export function ChatPage() {
               <div aria-live="polite" className="mx-auto mb-3 w-fit rounded-full border border-border bg-card/60 px-3 py-1 text-xs text-muted-foreground">Opening chat…</div>
             )}
             {messages.map((m) => (
-              <div key={m.id} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
+              <div key={m.id} className={`zeros-message-row ${m.role === "user" ? "is-user flex justify-end" : "is-assistant flex justify-start"}`}>
                 {m.role === "user" ? (
                   <div className="zeros-user-message max-w-[85%] rounded-full bg-cyan-400 px-4 py-2.5 text-[14px] font-medium text-black shadow-[0_4px_20px_rgba(34,211,238,0.35)]">
                     {m.content}
