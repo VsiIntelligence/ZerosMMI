@@ -72,23 +72,22 @@ function Landing() {
 
   const guest = () => {
     sessionStorage.setItem("zeros_guest", "1");
-    sessionStorage.setItem("zeros_guest", "1");
     navigate({ to: "/chat" });
   };
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center px-4 py-10">
+    <main className="zeros-auth-shell relative flex min-h-screen items-center justify-center px-4 py-10">
       <TunnelBackground />
 
-      <section className="relative z-10 w-full max-w-md rounded-[2rem] border border-white/8 bg-[oklch(0.13_0.015_220_/_0.82)] px-7 py-10 text-center shadow-[0_30px_80px_-20px_oklch(0_0_0_/_0.9)] backdrop-blur-2xl">
-        <div className="flex justify-center">
+      <section className="zeros-signin-card relative z-10 w-full max-w-md rounded-[2rem] border border-white/8 bg-[oklch(0.13_0.015_220_/_0.82)] px-7 py-10 text-center shadow-[0_30px_80px_-20px_oklch(0_0_0_/_0.9)] backdrop-blur-2xl">
+        <div className="zeros-auth-orb flex justify-center">
           <ZerosOrb size={112} />
         </div>
 
-        <h1 className="text-gradient mt-7 text-5xl font-extrabold tracking-tight">
+        <h1 className="zeros-auth-title text-gradient mt-7 text-5xl font-extrabold tracking-tight">
           Zeros
         </h1>
-        <p className="mx-auto mt-4 max-w-xs text-balance text-[15px] leading-relaxed text-muted-foreground">
+        <p className="zeros-auth-copy mx-auto mt-4 max-w-xs text-balance text-[15px] leading-relaxed text-muted-foreground">
           Sign in and every chat, image and memory stays tied to your Google account —
           across every device.
         </p>
@@ -97,7 +96,7 @@ function Landing() {
           <button
             onClick={google}
             disabled={loading}
-            className="flex items-center justify-center gap-3 rounded-full bg-[oklch(0.97_0.002_250)] px-6 py-4 text-[15px] font-semibold text-[oklch(0.15_0.01_265)] transition hover:brightness-105 disabled:opacity-60"
+            className="zeros-auth-google flex items-center justify-center gap-3 rounded-full bg-[oklch(0.97_0.002_250)] px-6 py-4 text-[15px] font-semibold text-[oklch(0.15_0.01_265)] transition hover:brightness-105 disabled:opacity-60"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden>
               <path
@@ -110,13 +109,13 @@ function Landing() {
 
           <button
             onClick={guest}
-            className="flex items-center justify-center gap-3 rounded-full border border-white/12 bg-white/[0.03] px-6 py-4 text-[15px] font-medium text-foreground/90 transition hover:bg-white/[0.07]"
+            className="zeros-auth-guest flex items-center justify-center gap-3 rounded-full border border-white/12 bg-white/[0.03] px-6 py-4 text-[15px] font-medium text-foreground/90 transition hover:bg-white/[0.07]"
           >
             Continue as guest <ArrowRight className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="mt-7 flex items-center justify-center gap-2 text-[13px] text-muted-foreground">
+        <p className="zeros-auth-trust mt-7 flex items-center justify-center gap-2 text-[13px] text-muted-foreground">
           <ShieldCheck className="h-4 w-4 text-primary" />
           Guest chats are never saved.
         </p>
