@@ -23,19 +23,19 @@ export default function ZerosControls() {
   if (!hasAccess(status) || !status) return null;
   const resets = status.resetsAt ? new Date(status.resetsAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
   return (
-    <div className="mx-auto mb-2 flex w-full max-w-3xl flex-wrap items-center gap-2 px-1 text-xs" role="group" aria-label="Reasoning">
-      <div className="inline-flex rounded-full border border-border bg-card/60 p-0.5" role="radiogroup" aria-label="Reasoning level">
+    <div className="zeros-controls mx-auto mb-2 flex w-full max-w-3xl flex-wrap items-center gap-2 px-1 text-xs" role="group" aria-label="Reasoning">
+      <div className="zeros-reasoning-group inline-flex rounded-full border border-border bg-card/60 p-0.5" role="radiogroup" aria-label="Reasoning level">
         {LEVELS.map(({ id, label, hint, Icon }) => {
           const locked = id === "complex" && !status.complexAllowed;
           return (
             <button key={id} type="button" role="radio" aria-checked={level === id} title={locked ? "Complex reasoning is a Gold feature" : hint} disabled={locked} onClick={() => setReasoningLevel(id)}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-semibold transition ${level === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"} disabled:opacity-40`}>
+              className={`zeros-reasoning-option inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-semibold transition ${level === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"} disabled:opacity-40`}>
               <Icon className="h-3.5 w-3.5" aria-hidden="true" /> {label}{locked ? " 🔒" : ""}
             </button>
           );
         })}
       </div>
-      <span className="rounded-full border border-border bg-card/60 px-2.5 py-1 text-muted-foreground" aria-live="polite">
+      <span className="zeros-usage-chip rounded-full border border-border bg-card/60 px-2.5 py-1 text-muted-foreground" aria-live="polite">
         {status.unlimited ? "Unlimited" : `${status.planLabel} · ${Math.floor(status.remainingRequests)} of ${status.dailyRequests} left${resets ? ` · resets ${resets}` : ""}`}
       </span>
     </div>
