@@ -64,7 +64,7 @@ export default function SettingsButton({ isGuest = false }: { isGuest?: boolean 
   }, []);
   return (
     <>
-      <button type="button" onClick={() => setTab("account")} aria-label="Settings" className="fixed right-3 top-3 z-40 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/80 text-muted-foreground backdrop-blur hover:text-foreground">
+      <button type="button" onClick={() => setTab("account")} aria-label="Settings" className="zeros-settings-launcher fixed right-3 top-3 z-40 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/80 text-muted-foreground backdrop-blur hover:text-foreground">
         <Settings className="h-4 w-4" aria-hidden="true" />
       </button>
       {tab ? <SettingsSheet initial={tab} isGuest={isGuest} onClose={() => setTab(null)} /> : null}
