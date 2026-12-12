@@ -29,7 +29,7 @@ function decorate(element: Element): void {
 
 function scan(node: Node): void {
   if (node instanceof Element) decorate(node);
-  if ("querySelectorAll" in node) {
+  if (node instanceof Element || node instanceof Document || node instanceof DocumentFragment) {
     node.querySelectorAll<HTMLElement>(BUTTON_SELECTOR).forEach(decorate);
   }
 }
