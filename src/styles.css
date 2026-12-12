@@ -4,6 +4,7 @@
 @import "./design/tokens.css";
 @import "./design/design.css" layer(components);
 @import "./design/extras.css" layer(components);
+@import "./design/liquid-glass.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
