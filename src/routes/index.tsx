@@ -71,9 +71,13 @@ function Landing() {
   };
 
   const guest = () => {
-    sessionStorage.setItem("zeros_guest", "1");
-    sessionStorage.setItem("zeros_guest", "1");
-    navigate({ to: "/chat" });
+    try {
+      sessionStorage.setItem("zeros_guest", "1");
+      navigate({ to: "/chat" });
+    } catch {
+      /* Safari/private browsing may block sessionStorage. Use a one-tab guest flag instead. */
+      window.location.assign("/chat?guest=1");
+    }
   };
 
   return (
