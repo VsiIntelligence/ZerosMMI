@@ -11,6 +11,7 @@ import { useEffect } from "react";
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { installLiquidGlass } from "@/lib/liquid-glass";
 
 function NotFoundComponent() {
   return (
@@ -111,6 +112,10 @@ function RootComponent() {
     if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
       void navigator.serviceWorker.register("/service-worker.js").catch(() => undefined);
     }
+  }, []);
+
+  useEffect(() => {
+    return installLiquidGlass();
   }, []);
 
   return (
