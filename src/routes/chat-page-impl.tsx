@@ -668,10 +668,10 @@ export function ChatPage() {
   }
 
   return (
-    <div className="relative min-h-screen text-white">
+    <div className="zeros-app-shell relative min-h-screen text-white">
       <Wallpaper />
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col px-3 pb-36 pt-4">
-        <div className="mb-3 flex items-center justify-between rounded-full border border-white/10 bg-black/55 px-3 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+      <div className="zeros-chat-layout relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col px-3 pb-36 pt-4">
+        <div className="mb-3 flex items-center justify-between rounded-full border border-white/10 bg-black/55 px-3 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl zeros-topbar">
           <div className="flex items-center gap-2.5">
             <button type="button" onClick={() => setSidebar(true)} className="grid h-9 w-9 place-items-center rounded-full text-white/90" aria-label="Open sidebar">
               <Menu className="h-5 w-5" />
@@ -685,9 +685,9 @@ export function ChatPage() {
         </div>
 
         {sidebar && (
-          <div className="fixed inset-0 z-40 flex">
-            <div className="absolute inset-0 bg-black/60" onClick={() => setSidebar(false)} />
-            <div className="relative z-10 flex h-full w-72 flex-col border-r border-white/10 bg-[#0a0a12] p-3">
+          <div className="zeros-sidebar-backdrop fixed inset-0 z-40 flex">
+            <div className="zeros-sidebar-scrim absolute inset-0 bg-black/60" onClick={() => setSidebar(false)} />
+            <div className="zeros-sidebar-panel relative z-10 flex h-full w-72 flex-col border-r border-white/10 bg-[#0a0a12] p-3">
               <div className="mb-3 flex items-center justify-between">
                 <span className="text-sm font-semibold">Chats</span>
                 <button type="button" onClick={() => setSidebar(false)}><X className="h-4 w-4" /></button>
@@ -754,7 +754,7 @@ export function ChatPage() {
         )}
 
         {!messages.length && (
-          <div className="flex flex-1 flex-col items-center justify-center gap-6 px-1 pb-8 text-center">
+          <div className="zeros-welcome flex flex-1 flex-col items-center justify-center gap-6 px-1 pb-8 text-center">
             <ZerosOrb />
             <div>
               <h1 className="bg-gradient-to-r from-cyan-300 via-sky-300 to-fuchsia-400 bg-clip-text text-[2rem] font-bold tracking-tight text-transparent sm:text-4xl">
@@ -770,7 +770,7 @@ export function ChatPage() {
                   key={s.text}
                   type="button"
                   onClick={() => void send(s.text, s.mode)}
-                  className="flex w-full items-center gap-3.5 rounded-full border border-white/[0.09] bg-black/45 px-5 py-[1.05rem] text-left text-[15px] font-medium text-white/90 shadow-[0_6px_28px_rgba(0,0,0,0.4)] backdrop-blur-md transition hover:bg-white/[0.08]"
+                  className="flex w-full items-center gap-3.5 rounded-full border border-white/[0.09] bg-black/45 px-5 py-[1.05rem] text-left text-[15px] font-medium text-white/90 shadow-[0_6px_28px_rgba(0,0,0,0.4)] backdrop-blur-md transition hover:bg-white/[0.08] zeros-suggestion"
                 >
                   <s.Icon className="h-[18px] w-[18px] shrink-0 text-cyan-300/85" />
                   {s.text}
@@ -781,18 +781,18 @@ export function ChatPage() {
         )}
 
         {!!messages.length && (
-          <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-1 pb-4">
+          <div className="zeros-message-list flex flex-1 flex-col gap-4 overflow-y-auto px-1 pb-4">
             {loadingChat && (
               <div aria-live="polite" className="mx-auto mb-3 w-fit rounded-full border border-border bg-card/60 px-3 py-1 text-xs text-muted-foreground">Opening chat…</div>
             )}
             {messages.map((m) => (
               <div key={m.id} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 {m.role === "user" ? (
-                  <div className="max-w-[85%] rounded-full bg-cyan-400 px-4 py-2.5 text-[14px] font-medium text-black shadow-[0_4px_20px_rgba(34,211,238,0.35)]">
+                  <div className="zeros-user-message max-w-[85%] rounded-full bg-cyan-400 px-4 py-2.5 text-[14px] font-medium text-black shadow-[0_4px_20px_rgba(34,211,238,0.35)]">
                     {m.content}
                   </div>
                 ) : (
-                  <div className="max-w-[95%] space-y-2">
+                  <div className="zeros-assistant-message max-w-[95%] space-y-2">
                     {m.content?.trim() ? (
                       <div className="prose prose-invert max-w-none text-sm prose-p:my-1.5">
                         <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ pre: MarkdownPre, a: ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{m.content}</ReactMarkdown>
@@ -861,16 +861,16 @@ export function ChatPage() {
         <Toaster />
         <DialogHost />
         <form
-          className="fixed bottom-0 left-0 right-0 z-20 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2"
+          className="zeros-composer-dock fixed bottom-0 left-0 right-0 z-20 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2"
           onSubmit={(e) => { e.preventDefault(); void send(); }}
         >
-          <div className="mx-auto max-w-3xl rounded-[28px] border border-white/10 bg-black/70 px-3 pb-3 pt-2.5 shadow-[0_12px_48px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+          <div className="zeros-composer mx-auto max-w-3xl rounded-[28px] border border-white/10 bg-black/70 px-3 pb-3 pt-2.5 shadow-[0_12px_48px_rgba(0,0,0,0.55)] backdrop-blur-xl">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
               rows={1}
               placeholder="Message Zeros…"
-              className="mb-2 max-h-28 w-full resize-none bg-transparent px-3 py-2 text-[15px] text-white outline-none placeholder:text-white/40"
+              className="zeros-composer-input mb-2 max-h-28 w-full resize-none bg-transparent px-3 py-2 text-[15px] text-white outline-none placeholder:text-white/40"
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(); } }}
             />
             <div className="flex items-center gap-2">
@@ -880,7 +880,8 @@ export function ChatPage() {
                     key={m.id}
                     type="button"
                     onClick={() => setMode(mode === m.id ? "chat" : m.id)}
-                    className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition ${
+                    aria-pressed={mode === m.id}
+                    className={`zeros-mode-chip flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition ${
                       mode === m.id
                         ? "bg-white/15 text-white ring-1 ring-white/20"
                         : "border border-white/10 bg-white/[0.04] text-white/70"
@@ -906,7 +907,7 @@ export function ChatPage() {
               <button
                 type="submit"
                 disabled={busy || !input.trim()}
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 shadow-[0_0_18px_rgba(56,189,248,0.35)] disabled:opacity-40"
+                className="zeros-send-button grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 shadow-[0_0_18px_rgba(56,189,248,0.35)] disabled:opacity-40"
                 aria-label="Send"
               >
                 <ArrowUp className="h-5 w-5" />
