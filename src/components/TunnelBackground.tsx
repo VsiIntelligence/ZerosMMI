@@ -22,14 +22,16 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
     let dpr = 1;
     let mouseX = 0;
     let mouseY = 0;
+    let targetMouseX = 0;
+    let targetMouseY = 0;
 
     const DEPTH = 90;
-    const GAP = 1.35;
+    const GAP = 1.55;
     const RING_COUNT = Math.floor(DEPTH / GAP);
     const RADIUS = 6.2;
-    const SEGMENTS = 96;
-    const SPOKES = 16;
-    const particles = Array.from({ length: 260 }, (_, i) => ({
+    const SEGMENTS = 72;
+    const SPOKES = 12;
+    const particles = Array.from({ length: 180 }, (_, i) => ({
       angle: Math.random() * Math.PI * 2,
       radius: 0.2 + Math.random() * 0.8,
       z: Math.random() * DEPTH,
@@ -37,7 +39,7 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
     }));
 
     /* adaptive quality: starts at up to 1.5x pixels and drops to 1x if the device cannot hold ~50 fps, so typing never competes with the background */
-    let quality = 1.5, slowFrames = 0, frames = 0;
+    let quality = 1.25, slowFrames = 0, frames = 0;
     const reduceMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const resize = () => {
@@ -51,8 +53,8 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
     };
 
     const onMove = (event: PointerEvent) => {
-      mouseX = (event.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      mouseY = (event.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      targetMouseX = (event.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      targetMouseY = (event.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
     };
 
     const project = (x: number, y: number, z: number) => {
@@ -60,8 +62,8 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
       const focal = Math.min(width, height) * 0.82;
       const scale = focal / depth;
       return {
-        x: width * 0.5 + x * scale + mouseX * 10,
-        y: height * 0.5 + y * scale + mouseY * 7,
+        x: width * 0.5 + x * scale,
+        y: height * 0.5 + y * scale,
         scale,
       };
     };
@@ -70,8 +72,11 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
       if (!reduceMotion) raf = requestAnimationFrame(draw);
       const rawDt = (now - last) / 1000;
       if (quality > 1 && last > 0 && ++frames > 30) { if (rawDt > 0.024) slowFrames++; if (frames > 90) { if (slowFrames > 30) { quality = 1; resize(); } frames = 0; slowFrames = 0; } }
-      const dt = Math.min(0.05, rawDt);
+      const dt = Math.min(0.033, Math.max(0, rawDt));
       last = now;
+      const pointerEase = 1 - Math.exp(-dt * 4.5);
+      mouseX += (targetMouseX - mouseX) * pointerEase;
+      mouseY += (targetMouseY - mouseY) * pointerEase;
       const travel = 7 * speed * dt;
 
       ctx.clearRect(0, 0, width, height);
@@ -86,7 +91,7 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
       ctx.fillRect(0, 0, width, height);
 
       ctx.save();
-      ctx.translate(width * 0.5 + mouseX * 10, height * 0.5 + mouseY * 7);
+      ctx.translate(width * 0.5 + mouseX * 7, height * 0.5 + mouseY * 5);
       ctx.rotate(now * 0.00003);
 
       for (let i = RING_COUNT - 1; i >= 0; i--) {
