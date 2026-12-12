@@ -6,7 +6,7 @@ type TunnelBackgroundProps = { speed?: number };
  * Native Canvas 2D tunnel background.
  * Deliberately has no Three.js/WebGL dependency so the app can build without it.
  */
-export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
+export default function TunnelBackground({ speed = 0.62 }: TunnelBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -26,11 +26,11 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
     let targetMouseY = 0;
 
     const DEPTH = 90;
-    const GAP = 1.55;
+    const GAP = 1.9;
     const RING_COUNT = Math.floor(DEPTH / GAP);
     const RADIUS = 6.2;
-    const SEGMENTS = 72;
-    const SPOKES = 12;
+    const SEGMENTS = 64;
+    const SPOKES = 10;
     const particles = Array.from({ length: 180 }, (_, i) => ({
       angle: Math.random() * Math.PI * 2,
       radius: 0.2 + Math.random() * 0.8,
@@ -84,15 +84,15 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
         width * 0.5, height * 0.5, 0,
         width * 0.5, height * 0.5, Math.max(width, height) * 0.7,
       );
-      gradient.addColorStop(0, "rgba(40,220,195,0.10)");
-      gradient.addColorStop(0.5, "rgba(0,0,0,0.18)");
+      gradient.addColorStop(0, "rgba(111,151,181,0.075)");
+      gradient.addColorStop(0.5, "rgba(0,0,0,0.24)");
       gradient.addColorStop(1, "rgba(0,0,0,0.92)");
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
 
       ctx.save();
       ctx.translate(width * 0.5 + mouseX * 7, height * 0.5 + mouseY * 5);
-      ctx.rotate(now * 0.00003);
+      ctx.rotate(now * 0.000012);
 
       for (let i = RING_COUNT - 1; i >= 0; i--) {
         const z = ((i * GAP - now * 0.007 * speed) % DEPTH + DEPTH) % DEPTH;
@@ -111,9 +111,9 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
         }
         ctx.closePath();
         ctx.strokeStyle = i % 5 === 0
-          ? `rgba(159,248,226,${0.12 + fade * 0.72})`
-          : `rgba(63,224,207,${0.06 + fade * 0.56})`;
-        ctx.lineWidth = i % 5 === 0 ? 1.25 : 0.8;
+          ? `rgba(184,204,220,${0.055 + fade * 0.34})`
+          : `rgba(112,143,165,${0.018 + fade * 0.17})`;
+        ctx.lineWidth = i % 5 === 0 ? 1.0 : 0.65;
         ctx.stroke();
       }
 
@@ -125,7 +125,7 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
         ctx.beginPath();
         ctx.moveTo(near.x - width * 0.5, near.y - height * 0.5);
         ctx.lineTo(far.x - width * 0.5, far.y - height * 0.5);
-        ctx.strokeStyle = "rgba(47,214,198,0.10)";
+        ctx.strokeStyle = "rgba(132,164,185,0.045)";
         ctx.stroke();
       }
 
@@ -138,9 +138,9 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
           Math.sin(a) * RADIUS * particle.radius,
           particle.z,
         );
-        const alpha = Math.max(0.03, 0.75 * (1 - particle.z / DEPTH));
-        const size = Math.max(0.5, Math.min(2.4, p.scale * 0.035));
-        ctx.fillStyle = `rgba(214,255,246,${alpha})`;
+        const alpha = Math.max(0.015, 0.42 * (1 - particle.z / DEPTH));
+        const size = Math.max(0.4, Math.min(1.8, p.scale * 0.028));
+        ctx.fillStyle = `rgba(215,229,239,${alpha})`;
         ctx.beginPath();
         ctx.arc(p.x - width * 0.5, p.y - height * 0.5, size, 0, Math.PI * 2);
         ctx.fill();
@@ -169,7 +169,7 @@ export default function TunnelBackground({ speed = 1 }: TunnelBackgroundProps) {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black">
       <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,oklch(0.4_0.1_180_/_0.14)_0%,transparent_50%,oklch(0_0_0_/_0.85)_100%)]" />
+      <div className="zeros-tunnel-vignette absolute inset-0" />
     </div>
   );
 }
