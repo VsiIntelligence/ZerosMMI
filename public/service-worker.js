@@ -1,5 +1,5 @@
-const SHELL_CACHE = "zeros-shell-v1";
-const ASSET_CACHE = "zeros-assets-v1";
+const SHELL_CACHE = "zeros-shell-v2";
+const ASSET_CACHE = "zeros-assets-v2";
 const STATIC_ASSET = /\.(?:js|css|woff2?|svg|png|jpe?g|webp|ico)$/i;
 
 self.addEventListener("install", (event) => {
