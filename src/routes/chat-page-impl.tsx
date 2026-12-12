@@ -811,7 +811,8 @@ export function ChatPage() {
         )}
 
         {!messages.length && (
-          {error && <div role="status" aria-live="polite" className="mb-4 w-full max-w-xl rounded-2xl border border-amber-300/20 bg-amber-200/10 px-4 py-3 text-left text-sm text-amber-100/90">{error}</div>}
+          <>
+            {error && <div role="status" aria-live="polite" className="mb-4 w-full max-w-xl rounded-2xl border border-amber-300/20 bg-amber-200/10 px-4 py-3 text-left text-sm text-amber-100/90">{error}</div>}
           <div className="flex flex-1 flex-col items-center justify-center gap-6 px-1 pb-8 text-center">
             <ZerosOrb />
             <div>
@@ -836,6 +837,7 @@ export function ChatPage() {
               ))}
             </div>
           </div>
+          </>
         )}
 
         {!!messages.length && (
