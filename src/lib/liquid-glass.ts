@@ -12,7 +12,7 @@ const BUTTON_SELECTOR = [
   "a.zx-btn",
   "a.zx-icon-btn",
   "a.zx-chip",
-  "a[class*=\"btn\"]',
+  'a[class*="btn"]',
 ].join(",");
 
 function decorate(element: Element): void {
