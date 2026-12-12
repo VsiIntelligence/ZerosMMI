@@ -196,7 +196,7 @@ export function ChatPage() {
        then let Firebase resolve the account normally instead of leaving the page on Loading… */
     let guest = false;
     try {
-      guest = window.sessionStorage.getItem("zeros_guest") === "1";
+      guest = new URLSearchParams(window.location.search).get("guest") === "1" || window.sessionStorage.getItem("zeros_guest") === "1";
     } catch {
       guest = false;
     }
@@ -224,7 +224,7 @@ export function ChatPage() {
       setError("Your account session could not be restored. You can continue temporarily as a guest or refresh to reconnect.");
     };
 
-    let unsub = () => undefined;
+    let unsub: () => void = () => {};
     try {
       unsub = onAuthStateChanged(firebaseAuth, (user) => {
         authResolved = true;
@@ -749,7 +749,7 @@ export function ChatPage() {
                 <span className="text-sm font-semibold">Chats</span>
                 <button type="button" onClick={() => setSidebar(false)}><X className="h-4 w-4" /></button>
               </div>
-              <button type="button" className="mb-2 flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-sm" onClick={() => { setMessages([]); setConversationId(null); setSidebar(false); }}>
+              <button type="button" className="mb-2 flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-sm" onClick={() => { hasUserInteractedWithChat.current = true; setMessages([]); setConversationId(null); setSidebar(false); }}>
                 <Plus className="h-4 w-4" /> New chat
               </button>
               <div className="flex-1 overflow-y-auto">
@@ -811,6 +811,7 @@ export function ChatPage() {
         )}
 
         {!messages.length && (
+          {error && <div role="status" aria-live="polite" className="mb-4 w-full max-w-xl rounded-2xl border border-amber-300/20 bg-amber-200/10 px-4 py-3 text-left text-sm text-amber-100/90">{error}</div>}
           <div className="flex flex-1 flex-col items-center justify-center gap-6 px-1 pb-8 text-center">
             <ZerosOrb />
             <div>
