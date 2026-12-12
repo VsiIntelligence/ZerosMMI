@@ -62,7 +62,7 @@ function Landing() {
         throw new Error("Firebase signed in, but Google did not return an ID token.");
       }
       void googleIdToken;
-      sessionStorage.removeItem("zeros_guest");
+      try { sessionStorage.removeItem("zeros_guest"); } catch { /* private browsing: Firebase auth still owns the account session */ }
       navigate({ to: "/chat" });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Google sign-in failed.");
