@@ -137,6 +137,7 @@ export function ChatPage() {
   /** monotonic id of the latest 'open a saved chat' request: anything older is ignored, so clicking fast can never show the wrong chat */
   const openSeq = useRef(0);
   const activeUidRef = useRef<string | null>(null);
+  const hasUserInteractedWithChat = useRef(false);
   const [loadingChat, setLoadingChat] = useState(false);
   const messagesRef = useRef<ChatMessage[]>(messages);
   const memoriesRef = useRef<MemoryItem[]>(memories);
@@ -191,22 +192,67 @@ export function ChatPage() {
   };
 
   useEffect(() => {
-    const guest = sessionStorage.getItem("zeros_guest") === "1";
+    /* Safari privacy settings can make sessionStorage throw. Treat that as no saved guest flag,
+       then let Firebase resolve the account normally instead of leaving the page on Loading… */
+    let guest = false;
+    try {
+      guest = window.sessionStorage.getItem("zeros_guest") === "1";
+    } catch {
+      guest = false;
+    }
     setIsGuest(guest);
-    const unsub = onAuthStateChanged(firebaseAuth, (user) => {
-      /* A guest tab never gets an account session, even if the same browser signs in from another tab: guest chats are never stored. */
-      const nextUid = guest ? null : (user?.uid ?? null);
-      if (activeUidRef.current !== nextUid) {
-        setMessages([]);
-        setConversations([]);
-        setConversationId(null);
-        activeUidRef.current = nextUid;
-      }
-      setSession(guest ? null : user);
-      if (!user && !guest) navigate({ to: "/" });
-      if (!user || guest) { setAccountDataReady(true); setReady(true); }
-    });
-    return unsub;
+
+    let authResolved = false;
+    const authFallback = window.setTimeout(() => {
+      if (authResolved) return;
+      /* Never leave the whole app blank while an auth provider is unresponsive.
+         This fallback is in-memory only: no messages or account data are persisted. */
+      setIsGuest(true);
+      setSession(null);
+      setAccountDataReady(true);
+      setReady(true);
+      setError("Account connection is taking longer than expected. You can continue in a temporary guest session and reconnect later.");
+    }, 8000);
+
+    const handleAuthError = () => {
+      authResolved = true;
+      window.clearTimeout(authFallback);
+      setIsGuest(true);
+      setSession(null);
+      setAccountDataReady(true);
+      setReady(true);
+      setError("Your account session could not be restored. You can continue temporarily as a guest or refresh to reconnect.");
+    };
+
+    let unsub = () => undefined;
+    try {
+      unsub = onAuthStateChanged(firebaseAuth, (user) => {
+        authResolved = true;
+        window.clearTimeout(authFallback);
+        /* A guest tab never gets an account session, even if the same browser signs in from another tab:
+           guest chats are never stored. */
+        const nextUid = guest ? null : (user?.uid ?? null);
+        if (activeUidRef.current !== nextUid) {
+          setMessages([]);
+          setConversations([]);
+          setConversationId(null);
+          hasUserInteractedWithChat.current = false;
+          activeUidRef.current = nextUid;
+        }
+        setSession(guest ? null : user);
+        /* Show the chat as soon as auth has answered. Saved history loads in the background. */
+        setAccountDataReady(true);
+        setReady(true);
+        if (!user && !guest) navigate({ to: "/" });
+      }, handleAuthError);
+    } catch {
+      handleAuthError();
+    }
+
+    return () => {
+      window.clearTimeout(authFallback);
+      unsub();
+    };
   }, [navigate]);
 
   /**
@@ -240,18 +286,27 @@ export function ChatPage() {
       try {
         const convs = await loadConversationsList(session);
         if (cancelled) return;
-        setConversations(convs.map((c) => ({ id: c.id, title: c.title ?? "Chat" })));
+        const loaded = convs.map((c) => ({ id: c.id, title: c.title ?? "Chat" }));
+        /* Preserve conversations created locally while the initial history request was in flight. */
+        setConversations((current) => {
+          const currentIds = new Set(current.map((c) => c.id));
+          return [...current, ...loaded.filter((c) => !currentIds.has(c.id))];
+        });
         const first = convs[0];
-        if (first) {
+        /* Do not replace a chat the person has already started or selected while history was loading. */
+        if (first && !hasUserInteractedWithChat.current && messagesRef.current.length === 0) {
           try { await restoreConversation(first.id); }
           catch (e) {
-            /* never wipe the view because one load failed: keep the chat selected and say what happened */
-            if (!cancelled) { setConversationId(first.id); setError(`Could not open your latest chat (${formatZerosDataError(e, "unknown")}). Pick it from the list to try again.`); }
+            if (!cancelled && !hasUserInteractedWithChat.current) {
+              setConversationId(first.id);
+              setError(`Could not open your latest chat (${formatZerosDataError(e, "unknown")}). Pick it from the list to try again.`);
+            }
           }
         }
       } catch (e) {
-        if (!cancelled) setError(`Could not load saved chats (${formatZerosDataError(e, "unknown")}).`);
+        if (!cancelled) setError(`Could not load saved chats (${formatZerosDataError(e, "unknown")}). Your new chats can still work in this tab.`);
       } finally {
+        /* The app is already open; this flag only guards account sync, never initial rendering. */
         if (!cancelled) { setAccountDataReady(true); setReady(true); }
       }
     })();
@@ -284,6 +339,7 @@ export function ChatPage() {
 
   const openConversation = useCallback(async (id: string) => {
     if (!session) return;
+    hasUserInteractedWithChat.current = true;
     const mine = openSeq.current + 1;
     clearArtifactContext();
     setSidebar(false);
@@ -338,6 +394,7 @@ export function ChatPage() {
     const requestMode = forcedMode ?? mode;
     const prompt = (override ?? input).trim();
     if (!prompt || busy || (session && !accountDataReady)) return;
+    hasUserInteractedWithChat.current = true;
     setInput(""); setError(null); setBusy(true); setThinkingMode(requestMode);
     setStatus(requestMode === "model" ? "Sculpting…" : "Thinking…");
     const userMsg: ChatMessage = { id: uid(), role: "user", content: prompt, mode: requestMode };
